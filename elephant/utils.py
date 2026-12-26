@@ -167,6 +167,7 @@ def get_common_start_stop_times(neo_objects):
     if hasattr(neo_objects, "t_start") and hasattr(neo_objects, "t_stop"):
         return neo_objects.t_start, neo_objects.t_stop
     try:
+        neo_objects = tuple(neo_objects)
         t_start = max(elem.t_start for elem in neo_objects)
         t_stop = min(elem.t_stop for elem in neo_objects)
     except AttributeError:
